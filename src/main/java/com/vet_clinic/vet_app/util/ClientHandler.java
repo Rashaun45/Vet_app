@@ -10,8 +10,12 @@ import java.io.ObjectInputFilter;
 import java.io.ObjectInputStream;
 import java.net.Socket;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class ClientHandler implements Runnable {
+
+    private static final Logger LOGGER = LogManager.getLogger(ClientHandler.class);
 
     // Shared by all handlers; AtomicInteger keeps the count thread-safe
     private static final AtomicInteger activeClients = new AtomicInteger(0);
@@ -29,7 +33,9 @@ public class ClientHandler implements Runnable {
 
     @Override
     public void run() {
-        System.out.println("Active clients: " + activeClients.incrementAndGet());
+        String thread = Thread.currentThread().getName();
+        LOGGER.info("[{}] Handling {} - active clients: {}",
+                thread, client.getRemoteSocketAddress(), activeClients.incrementAndGet());
 
         try (ObjectInputStream in = new ObjectInputStream(client.getInputStream())) {
             in.setObjectInputFilter(FILTER);
@@ -42,33 +48,40 @@ public class ClientHandler implements Runnable {
 
         } catch (EOFException e) {
             // Normal: client finished sending and closed the socket
+            LOGGER.debug("[{}] The client finished sending", thread);
 
         } catch (IOException | ClassNotFoundException e) {
             // Network problem, bad data, or a class the filter rejected: this client only
-            System.err.println("Client error (" + client.getRemoteSocketAddress() + "): " + e);
+            LOGGER.warn("[{}] Client error ({}): {}", thread, client.getRemoteSocketAddress(), e.toString(), e);
 
         } catch (Exception e) {
             // Part D: anything unexpected stays inside this thread; the server keeps running
-            System.err.println("Unexpected error in " + Thread.currentThread().getName() + ": " + e);
+            LOGGER.error("[{}] Unexpected error - this client is dropped but the server keeps running", thread, e);
 
         } finally {
-            try { client.close(); } catch (IOException ignored) {}
-            System.out.println("Client disconnected. Active clients: " + activeClients.decrementAndGet());
+            try {
+                client.close();
+            } catch (IOException e) {
+                LOGGER.debug("[{}] Error while closing the client socket", thread, e);
+            }
+            LOGGER.info("[{}] Client disconnected - active clients: {}", thread, activeClients.decrementAndGet());
         }
     }
 
     private void handle(Object obj) {
+        String thread = Thread.currentThread().getName();
+
         if (obj instanceof Owner owner) {
-            System.out.println("Received Owner: " + owner);
+            LOGGER.info("[{}] Received Owner: {}", thread, owner);
             // TODO: save the owner (e.g. through your repository/service)
         } else if (obj instanceof AppointmentVisit visit) {
-            System.out.println("Received AppointmentVisit: " + visit);
+            LOGGER.info("[{}] Received AppointmentVisit: {}", thread, visit);
             // TODO: save the appointment
         } else if (obj instanceof Payment payment) {
-            System.out.println("Received Payment: " + payment);
+            LOGGER.info("[{}] Received Payment: {}", thread, payment);
             // TODO: save the payment
         } else {
-            System.err.println("Unknown object type: " + obj.getClass().getName());
+            LOGGER.warn("[{}] Unknown object type: {}", thread, obj.getClass().getName());
         }
     }
 }
