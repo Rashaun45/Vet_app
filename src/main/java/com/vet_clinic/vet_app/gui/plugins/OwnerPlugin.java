@@ -8,6 +8,6 @@ public class OwnerPlugin extends FramePlugin {
 
     public OwnerPlugin() {
         super("owners", "Owners", "Pet owners (clients) of the clinic", "Clients",
-                KeyEvent.VK_O, KeyEvent.VK_1, new Color(0x2E7D6B), OwnersFrame::new);
+                KeyEvent.VK_O, KeyEvent.VK_1, new Color(0x8FBF9F), OwnersFrame::new);
     }
 }

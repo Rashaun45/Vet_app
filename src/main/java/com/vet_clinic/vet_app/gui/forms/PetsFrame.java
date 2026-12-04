@@ -24,7 +24,7 @@ public class PetsFrame extends javax.swing.JInternalFrame {
     private PetDao dao() { return ioc.get(PetDao.class); }
 
     private void setupForm() {
-        FormController<Pet> c = new FormController<>(this, new Color(0x3F7CAC),
+        FormController<Pet> c = new FormController<>(this, new Color(0xB9D9A0),
                 tblRecords, txtSearch, lblStatus, btnNew, btnAdd, btnUpdate, btnDelete, btnRefresh);
         c.text("Owner ID", txtOwnerId, "ID of the owner (see the Owners window)", true, p -> String.valueOf(p.getOwnerId()));
         c.text("Name", txtName, "Pet's name", true, Pet::getName);

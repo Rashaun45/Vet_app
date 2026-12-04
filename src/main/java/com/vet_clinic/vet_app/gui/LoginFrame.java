@@ -25,13 +25,12 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
 /**
  *
  * @author britt
  */
 public class LoginFrame extends javax.swing.JFrame {
-       private static final Logger LOGGER = LogManager.getLogger(LoginFrame.class);
+         private static final Logger LOGGER = LogManager.getLogger(LoginFrame.class);
 
     private final ServiceContainer ioc;
     private final Consumer<AppUser> onSuccess;
@@ -51,6 +50,10 @@ public class LoginFrame extends javax.swing.JFrame {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setResizable(false);
         setLocationRelativeTo(null);
+        setIconImages(Logo.windowIcons());                         // clinic logo in the title bar and taskbar
+        lblIcon.setText("");
+        lblIcon.setIcon(Logo.icon(72));                            // big logo above "Sign in"
+        lblIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         getRootPane().setDefaultButton(btnLogin);                  // Enter = Login
 
         // Esc = Close
@@ -185,6 +188,7 @@ public class LoginFrame extends javax.swing.JFrame {
         dispose();
         System.exit(0);
     }
+   
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -238,9 +242,7 @@ public class LoginFrame extends javax.swing.JFrame {
                         .addGap(29, 29, 29)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(chkShow)
-                            .addComponent(lblUser, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtUser, javax.swing.GroupLayout.DEFAULT_SIZE, 290, Short.MAX_VALUE)
-                            .addComponent(lblIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblPass)
                             .addComponent(txtPassword)
                             .addGroup(layout.createSequentialGroup()
@@ -253,8 +255,13 @@ public class LoginFrame extends javax.swing.JFrame {
                                 .addComponent(btnClose))
                             .addComponent(lblMessage, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(158, 158, 158)
-                        .addComponent(lblSignIn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(29, 29, 29)
+                        .addComponent(lblUser, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(45, 45, 45)
+                        .addComponent(lblSignIn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(15, 15, 15)
+                        .addComponent(lblIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(41, Short.MAX_VALUE))
         );
 
@@ -263,9 +270,9 @@ public class LoginFrame extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(42, 42, 42)
-                .addComponent(lblIcon)
-                .addGap(28, 28, 28)
+                .addContainerGap()
+                .addComponent(lblIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(1, 1, 1)
                 .addComponent(lblSignIn)
                 .addGap(28, 28, 28)
                 .addComponent(lblUser)

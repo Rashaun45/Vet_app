@@ -58,8 +58,13 @@ public class VetApp {
                     break;
                 }
             }
-            UIManager.put("nimbusBase", new Color(0x2F5D62));
-            UIManager.put("nimbusSelectionBackground", new Color(0x3C8D86));
+            Color ink = new Color(0x2E4A3A);                          // soft dark green for text
+            UIManager.put("nimbusBase", new Color(0x8FBF9F));         // pastel green: buttons, headers, menus
+            UIManager.put("control", new Color(0xFBF8E6));            // pastel yellow-cream: window backgrounds
+            UIManager.put("nimbusLightBackground", new Color(0xFFFFFA)); // text boxes and tables
+            UIManager.put("nimbusSelectionBackground", new Color(0xF7E08A)); // pastel yellow: selected row
+            UIManager.put("nimbusSelectedText", ink);
+            UIManager.put("text", ink);
         } catch (Exception e) {
             LOGGER.warn("Could not apply the Nimbus look and feel - using the default", e);
         }

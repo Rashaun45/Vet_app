@@ -11,7 +11,7 @@ import java.awt.Color;
 import static com.vet_clinic.vet_app.gui.Inputs.*;
 
 public class OwnersFrame extends javax.swing.JInternalFrame {
-    private final ServiceContainer ioc;
+        private final ServiceContainer ioc;
 
     public OwnersFrame(ServiceContainer ioc) {
         this.ioc = ioc;
@@ -23,7 +23,7 @@ public class OwnersFrame extends javax.swing.JInternalFrame {
     private OwnerDao dao() { return ioc.get(OwnerDao.class); }
 
     private void setupForm() {
-        FormController<Owner> c = new FormController<>(this, new Color(0x2E7D6B),
+        FormController<Owner> c = new FormController<>(this, new Color(0x8FBF9F),
                 tblRecords, txtSearch, lblStatus, btnNew, btnAdd, btnUpdate, btnDelete, btnRefresh);
         c.text("First name", txtFirstName, "Owner's first name", true, Owner::getFirstName);
         c.text("Last name", txtLastName, "Owner's last name", true, Owner::getLastName);
@@ -143,12 +143,14 @@ public class OwnersFrame extends javax.swing.JInternalFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(lblFirstName)
-                                    .addComponent(lblEmail))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(txtEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 171, Short.MAX_VALUE)
-                                    .addComponent(txtFirstName))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(lblFirstName)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(txtFirstName))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(lblEmail)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtEmail)))
                                 .addGap(29, 29, 29)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addGroup(layout.createSequentialGroup()

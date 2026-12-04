@@ -7,8 +7,11 @@ import com.vet_clinic.vet_app.ioc.PluginManager;
 import com.vet_clinic.vet_app.ioc.ServiceContainer;
 import com.vet_clinic.vet_app.ioc.VetPlugin;
 import com.vet_clinic.vet_app.model.AppUser;
+import java.awt.AlphaComposite;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.event.ActionListener;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
@@ -19,6 +22,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.JFileChooser;
 import javax.swing.JInternalFrame;
 import javax.swing.JMenuItem;
@@ -34,7 +38,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class MainWindow extends javax.swing.JFrame {
-        private static final Logger LOGGER = LogManager.getLogger(MainWindow.class);
+     private static final Logger LOGGER = LogManager.getLogger(MainWindow.class);
 
     private final ServiceContainer ioc;
     private final PluginManager plugins;
@@ -59,8 +63,25 @@ public class MainWindow extends javax.swing.JFrame {
         setMinimumSize(new Dimension(900, 600));
         setSize(1280, 800);
         setLocationRelativeTo(null);
+        setIconImages(Logo.windowIcons());                         // clinic logo in the title bar and taskbar
         setExtendedState(MAXIMIZED_BOTH);
-        desktop.setBackground(new Color(0xD3E4E1));
+
+        // pale mint desktop with a faint clinic logo in the middle (drawn behind the open windows)
+        desktop.setUI(new javax.swing.plaf.basic.BasicDesktopPaneUI() {
+            @Override public void paint(Graphics g, JComponent c) {
+                super.paint(g, c);
+                int size = (int) (Math.min(c.getWidth(), c.getHeight()) * 0.5);
+                if (size < 60) {
+                    return;
+                }
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setComposite(AlphaComposite.SrcOver.derive(0.22f));
+                g2.drawImage(Logo.image(size), (c.getWidth() - size) / 2, (c.getHeight() - size) / 2, null);
+                g2.dispose();
+            }
+        });
+        desktop.setOpaque(true);
+        desktop.setBackground(new Color(0xE6F2E8));
         toolBar.setFloatable(false);
 
         // menu mnemonics (Alt+letter)
@@ -268,7 +289,7 @@ public class MainWindow extends javax.swing.JFrame {
 
     private void showAbout() {
         JOptionPane.showMessageDialog(this, "Vet Clinic Management System\nCS299 Advanced OOP - Module 4",
-                "About", JOptionPane.INFORMATION_MESSAGE);
+                "About", JOptionPane.INFORMATION_MESSAGE, Logo.icon(64));
     }
 
     private void logout() {
@@ -289,10 +310,7 @@ public class MainWindow extends javax.swing.JFrame {
             dispose();
             System.exit(0);
         }
-    }
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainWindow.class.getName());
-
-   
+    }  
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

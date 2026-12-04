@@ -20,7 +20,7 @@ final class Badge {
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         g.setColor(colour);
         g.fillRoundRect(0, 0, size, size, size / 3, size / 3);
-        g.setColor(Color.WHITE);
+        g.setColor(new Color(0x2E4A3A));
         g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, Math.round(size * 0.62f)));
         FontMetrics fm = g.getFontMetrics();
         String s = String.valueOf(Character.toUpperCase(letter));

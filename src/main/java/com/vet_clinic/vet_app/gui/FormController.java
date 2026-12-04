@@ -147,6 +147,25 @@ public class FormController<T> {
         table.setFillsViewportHeight(true);
         table.setToolTipText("Click a row to edit it. Click a column heading to sort.");
 
+        // pastel look: yellow selected row, soft green column headings
+        table.setSelectionBackground(new Color(0xF7E08A));
+        table.setSelectionForeground(new Color(0x2E4A3A));
+        table.setShowGrid(false);
+        table.setIntercellSpacing(new java.awt.Dimension(0, 0));
+        javax.swing.table.DefaultTableCellRenderer headerLook = new javax.swing.table.DefaultTableCellRenderer();
+        headerLook.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        headerLook.setOpaque(true);
+        headerLook.setBackground(new Color(0xCFE6D6));
+        headerLook.setForeground(new Color(0x2E4A3A));
+        headerLook.setFont(table.getTableHeader().getFont().deriveFont(java.awt.Font.BOLD));
+        headerLook.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 6, 4, 6));
+        table.getTableHeader().setDefaultRenderer(headerLook);
+        table.getTableHeader().setPreferredSize(new java.awt.Dimension(100, 28));
+        javax.swing.table.DefaultTableCellRenderer leftCells = new javax.swing.table.DefaultTableCellRenderer();
+        leftCells.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        table.setDefaultRenderer(Object.class, leftCells);
+        table.setDefaultRenderer(Number.class, leftCells);
+        
         frame.setClosable(true);
         frame.setIconifiable(true);
         frame.setMaximizable(true);

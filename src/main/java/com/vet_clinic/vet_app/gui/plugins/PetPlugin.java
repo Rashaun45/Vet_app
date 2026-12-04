@@ -8,6 +8,6 @@ public class PetPlugin extends FramePlugin {
 
     public PetPlugin() {
         super("pets", "Pets", "Animals registered at the clinic", "Clients",
-                KeyEvent.VK_P, KeyEvent.VK_2, new Color(0x3F7CAC), PetsFrame::new);
+                KeyEvent.VK_P, KeyEvent.VK_2, new Color(0xB9D9A0), PetsFrame::new);
     }
 }

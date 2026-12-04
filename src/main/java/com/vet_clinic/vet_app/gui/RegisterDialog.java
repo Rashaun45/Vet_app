@@ -20,7 +20,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class RegisterDialog extends javax.swing.JDialog {
-        private static final Logger LOGGER = LogManager.getLogger(RegisterDialog.class);
+       private static final Logger LOGGER = LogManager.getLogger(RegisterDialog.class);
 
     private final ServiceContainer ioc;
     private String createdUsername;      // stays null unless an account was created
@@ -41,6 +41,7 @@ public class RegisterDialog extends javax.swing.JDialog {
         setTitle("Create an account");
         setResizable(false);
         setLocationRelativeTo(getParent());
+        setIconImages(Logo.windowIcons());                         // clinic logo in the title bar
         getRootPane().setDefaultButton(btnCreate);                 // Enter = Create account
 
         getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
@@ -125,11 +126,6 @@ public class RegisterDialog extends javax.swing.JDialog {
         LOGGER.warn("Registration problem: {}", message);
         lblNote.setText(message);
     }
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegisterDialog.class.getName());
-
-
-   
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
