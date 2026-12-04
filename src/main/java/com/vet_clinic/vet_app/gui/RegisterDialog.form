@@ -32,10 +32,8 @@
                       <Component id="btnCancel" linkSize="1" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <Component id="lblNewUser" alignment="0" min="-2" pref="82" max="-2" attributes="0"/>
-                  <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
-                      <Component id="lblNewPass" alignment="0" max="32767" attributes="0"/>
-                      <Component id="lblNewUserName" alignment="0" pref="71" max="32767" attributes="0"/>
-                  </Group>
+                  <Component id="lblNewPass" alignment="0" max="32767" attributes="0"/>
+                  <Component id="lblNewUserName" alignment="0" pref="71" max="32767" attributes="0"/>
                   <Component id="lblConfirm" alignment="0" min="-2" pref="116" max="-2" attributes="0"/>
                   <Component id="txtNewUser" alignment="0" max="32767" attributes="0"/>
                   <Component id="txtNewPass" alignment="0" max="32767" attributes="0"/>
@@ -78,11 +76,17 @@
   <SubComponents>
     <Component class="javax.swing.JLabel" name="lblNewUser">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="12" style="2"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="New User"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="lblNewUserName">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Username"/>
       </Properties>
     </Component>
@@ -93,6 +97,9 @@
     </Component>
     <Component class="javax.swing.JLabel" name="lblNewPass">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Password"/>
       </Properties>
     </Component>
@@ -103,6 +110,9 @@
     </Component>
     <Component class="javax.swing.JLabel" name="lblConfirm">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Confirm password"/>
       </Properties>
     </Component>
